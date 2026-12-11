@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="工学院25本2班活动相册——班会、团建、比赛、节日活动的照片都在这里。">
+  <title>工学院25本2班 · 活动相册</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="site-header container">
+    <h1>工学院25本2班 · 活动相册</h1>
+    <p class="subtitle">把我们的四年，一张一张存下来</p>
+    <div class="header-accent"></div>
+  </header>
+
+  <main class="container" id="main">
+    <section id="albumView">
+      <div class="section-title">
+        <h2>活动相册</h2>
+      </div>
+      <div id="albumList" aria-live="polite"></div>
+    </section>
+
+    <section id="photoView" hidden>
+      <div class="section-title">
+        <h2 id="photoViewTitle"></h2>
+        <button class="btn-link" id="backToAlbums" type="button">← 返回相册</button>
+      </div>
+      <div id="photoGrid" class="photo-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>工学院25本2班 · 北京大学工学院</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片查看">
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="关闭">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+    <img id="lbImg" alt="活动照片">
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+
+  <script src="js/gallery.js"></script>
+</body>
+</html>
