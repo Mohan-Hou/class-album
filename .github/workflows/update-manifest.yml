@@ -1,0 +1,29 @@
+name: Update photos manifest
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'photos/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate photos.json
+        run: python3 gen_manifest.py
+      - name: Commit manifest if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet photos.json; then
+            git add photos.json
+            git commit -m "更新相册清单 photos.json"
+            git push
+          fi
